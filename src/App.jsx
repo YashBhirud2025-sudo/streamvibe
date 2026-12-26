@@ -1,25 +1,129 @@
+import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ShowRow from './components/ShowRow'
+import ShowModal from './components/ShowModal'
 import shows from './data/shows'
 import './App.css'
 
+const GENRES = ['All', 'Drama', 'Comedy', 'Sci-Fi']
+
 function App() {
+  const [selectedGenre, setSelectedGenre] = useState('All')
+  const [selectedShow, setSelectedShow] = useState(null)
+  const [watchlist, setWatchlist] = useState([])
+
+  const handleToggleWatchlist = (showId) => {
+    setWatchlist((prev) =>
+      prev.includes(showId)
+        ? prev.filter((id) => id !== showId)
+        : [...prev, showId],
+    )
+  }
+
+  const watchlistShows = shows.filter((show) => watchlist.includes(show.id))
+  const filteredShows =
+    selectedGenre === 'All'
+      ? shows
+      : shows.filter((show) => show.genre === selectedGenre)
+
   const trendingShows = shows.filter((show) => show.trending)
   const comedyShows = shows.filter((show) => show.genre === 'Comedy')
   const sciFiShows = shows.filter((show) => show.genre === 'Sci-Fi')
+  const dramaShows = shows.filter((show) => show.genre === 'Drama')
 
   return (
     <div className="app">
-      <Navbar />
+      <Navbar watchlistCount={watchlist.length} />
+
       <main className="main-content">
         <Hero />
+
         <div className="rows-container">
-          <ShowRow id="trending" title="Trending Now" shows={trendingShows} />
-          <ShowRow id="comedy" title="Comedy" shows={comedyShows} />
-          <ShowRow id="sci-fi" title="Sci-Fi" shows={sciFiShows} />
+          <ShowRow
+            id="watchlist"
+            title="My Watchlist"
+            shows={watchlistShows}
+            emptyMessage="Your watchlist is empty. Click 'Add to Watchlist' on any show to save it here."
+            onSelectShow={setSelectedShow}
+            watchlist={watchlist}
+            onToggleWatchlist={handleToggleWatchlist}
+          />
+
+          <section className="genre-filter-section" id="catalog">
+            <div className="genre-filter-header">
+              <h2 className="genre-filter-heading">Browse by Genre</h2>
+              <div className="genre-buttons" role="group" aria-label="Filter shows by genre">
+                {GENRES.map((genre) => (
+                  <button
+                    key={genre}
+                    type="button"
+                    className={`genre-btn ${selectedGenre === genre ? 'active' : ''}`}
+                    onClick={() => setSelectedGenre(genre)}
+                  >
+                    {genre}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {selectedGenre === 'All' ? (
+              <div className="rows-container">
+                <ShowRow
+                  id="trending"
+                  title="Trending Now"
+                  shows={trendingShows}
+                  onSelectShow={setSelectedShow}
+                  watchlist={watchlist}
+                  onToggleWatchlist={handleToggleWatchlist}
+                />
+                <ShowRow
+                  id="comedy"
+                  title="Comedy"
+                  shows={comedyShows}
+                  onSelectShow={setSelectedShow}
+                  watchlist={watchlist}
+                  onToggleWatchlist={handleToggleWatchlist}
+                />
+                <ShowRow
+                  id="sci-fi"
+                  title="Sci-Fi"
+                  shows={sciFiShows}
+                  onSelectShow={setSelectedShow}
+                  watchlist={watchlist}
+                  onToggleWatchlist={handleToggleWatchlist}
+                />
+                <ShowRow
+                  id="drama"
+                  title="Drama"
+                  shows={dramaShows}
+                  onSelectShow={setSelectedShow}
+                  watchlist={watchlist}
+                  onToggleWatchlist={handleToggleWatchlist}
+                />
+              </div>
+            ) : (
+              <ShowRow
+                id={`genre-${selectedGenre.toLowerCase()}`}
+                title={`${selectedGenre} Shows`}
+                shows={filteredShows}
+                onSelectShow={setSelectedShow}
+                watchlist={watchlist}
+                onToggleWatchlist={handleToggleWatchlist}
+              />
+            )}
+          </section>
         </div>
       </main>
+
+      {selectedShow !== null && (
+        <ShowModal
+          show={selectedShow}
+          onClose={() => setSelectedShow(null)}
+          isWatchlisted={watchlist.includes(selectedShow.id)}
+          onToggleWatchlist={handleToggleWatchlist}
+        />
+      )}
     </div>
   )
 }

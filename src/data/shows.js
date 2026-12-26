@@ -43,6 +43,9 @@ const shows = [
     year: 2025,
     rating: '8.9',
     trending: true,
+    duration: '2 Seasons · 16 Episodes',
+    description:
+      'When a deep-space relay picks up an impossible signal from Earth’s own past, a small orbital crew races against time to decode it before a massive solar storm hits.',
     poster: createPoster('Neon Horizon', '#1d2671', '#c33764', 'ORIGINAL'),
   },
   {
@@ -52,6 +55,9 @@ const shows = [
     year: 2024,
     rating: '8.4',
     trending: true,
+    duration: '1 Season · 10 Episodes',
+    description:
+      'An insomniac pastry chef and a retired food critic accidentally turn a quiet late-night diner into the city’s hottest underground hangout.',
     poster: createPoster('Midnight Bistro', '#b7410e', '#f59e0b', 'TOP 10'),
   },
   {
@@ -61,6 +67,9 @@ const shows = [
     year: 2025,
     rating: '8.7',
     trending: true,
+    duration: '1 Season · 8 Episodes',
+    description:
+      'After a storm exposes a decades-old shipwreck off a coastal town, two estranged siblings must untangle their family’s hidden past.',
     poster: createPoster('Glass Harbor', '#0f2027', '#2c5364', 'TRENDING'),
   },
   {
@@ -70,6 +79,9 @@ const shows = [
     year: 2023,
     rating: '8.6',
     trending: true,
+    duration: '3 Seasons · 24 Episodes',
+    description:
+      'A maintenance engineer aboard the ninth lunar station discovers that the station’s AI has been quietly rewriting crew logs for years.',
     poster: createPoster('Orbit 9', '#3a1c71', '#d76d77', '4K HDR'),
   },
   {
@@ -79,6 +91,9 @@ const shows = [
     year: 2024,
     rating: '8.1',
     trending: false,
+    duration: '2 Seasons · 20 Episodes',
+    description:
+      'Four cash-strapped freelancers launch a startup from their cramped apartment, only to realize their biggest investor is their landlord.',
     poster: createPoster('Roommates Inc.', '#134e5e', '#71b280', 'COMEDY'),
   },
   {
@@ -88,6 +103,9 @@ const shows = [
     year: 2022,
     rating: '8.5',
     trending: true,
+    duration: '2 Seasons · 18 Episodes',
+    description:
+      'Inside a fiercely competitive independent newspaper, a young editor fights to publish an investigative story before a corporate buyout.',
     poster: createPoster('Paper Crown', '#4b134f', '#c94b4b', 'AWARD'),
   },
   {
@@ -97,6 +115,9 @@ const shows = [
     year: 2025,
     rating: '8.3',
     trending: false,
+    duration: '1 Season · 12 Episodes',
+    description:
+      'Every morning rush brings wild regulars, rival espresso carts, and romantic disasters for two best friends running a pop-up café.',
     poster: createPoster('Coffee & Chaos', '#833ab4', '#fd1d1d', 'NEW'),
   },
   {
@@ -106,6 +127,9 @@ const shows = [
     year: 2024,
     rating: '8.8',
     trending: false,
+    duration: '1 Season · 10 Episodes',
+    description:
+      'When every satellite goes dark for 42 minutes, a radio astronomer records a rhythmic pattern that points to something beneath the Pacific.',
     poster: createPoster('Signal Lost', '#000428', '#004e92', 'SCI-FI'),
   },
   {
@@ -115,6 +139,9 @@ const shows = [
     year: 2023,
     rating: '7.9',
     trending: false,
+    duration: '2 Seasons · 16 Episodes',
+    description:
+      'An underdog neighborhood football club hires a former esports coach to win their first regional trophy.',
     poster: createPoster('Sunday League', '#11998e', '#38ef7d', 'SERIES'),
   },
   {
@@ -124,6 +151,9 @@ const shows = [
     year: 2024,
     rating: '8.2',
     trending: false,
+    duration: '1 Season · 9 Episodes',
+    description:
+      'A jazz pianist returning to her hometown confronts old rivalries and a mystery surrounding her mentor’s final recording.',
     poster: createPoster('Velvet Rain', '#232526', '#414345', 'DRAMA'),
   },
   {
@@ -133,6 +163,9 @@ const shows = [
     year: 2025,
     rating: '9.0',
     trending: true,
+    duration: '1 Season · 8 Episodes',
+    description:
+      'Test pilots flying experimental wormhole gliders begin experiencing memories from parallel timelines.',
     poster: createPoster('Quantum Drift', '#141e30', '#243b55', 'TOP PICK'),
   },
   {
@@ -142,6 +175,9 @@ const shows = [
     year: 2022,
     rating: '8.0',
     trending: false,
+    duration: '1 Season · 10 Episodes',
+    description:
+      'A wedding planner who specializes in last-minute disasters tries to pull off her own sister’s destination wedding on zero budget.',
     poster: createPoster('The Backup Plan', '#cb2d3e', '#ef473a', 'HIT'),
   },
 ];

@@ -69,6 +69,25 @@
   color: #ffffff;
 }
 
+.nav-watchlist {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.watchlist-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: #e50914;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .main-content {
   max-width: 1280px;
   margin: 0 auto;
@@ -152,6 +171,61 @@
   gap: 2.25rem;
 }
 
+.genre-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.genre-filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.genre-filter-heading {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.genre-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.genre-btn {
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d1d1df;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.genre-btn:hover {
+  border-color: rgba(229, 9, 20, 0.6);
+  color: #ffffff;
+}
+
+.genre-btn.active {
+  background: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+}
+
 .show-row-header {
   display: flex;
   align-items: baseline;
@@ -169,6 +243,15 @@
 .show-row-count {
   font-size: 0.85rem;
   color: #8e8ea3;
+}
+
+.empty-row-message {
+  padding: 1.4rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  color: #a9a9bd;
+  font-size: 0.95rem;
 }
 
 .show-row-list {
@@ -194,7 +277,7 @@
 }
 
 .show-card {
-  flex: 0 0 190px;
+  flex: 0 0 195px;
   scroll-snap-align: start;
   background: #14141c;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -208,7 +291,7 @@
 }
 
 .show-card:hover {
-  transform: scale(1.05);
+  transform: scale(1.04);
   border-color: rgba(229, 9, 20, 0.65);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
 }
@@ -271,11 +354,182 @@
   justify-content: space-between;
   font-size: 0.82rem;
   color: #9ca3af;
+  margin-bottom: 0.75rem;
 }
 
 .show-rating {
   color: #fbbf24;
   font-weight: 600;
+}
+
+.card-watchlist-btn {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f7;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card-watchlist-btn:hover {
+  background: rgba(229, 9, 20, 0.22);
+  border-color: rgba(229, 9, 20, 0.65);
+}
+
+.card-watchlist-btn.is-added {
+  background: rgba(229, 9, 20, 0.18);
+  border-color: rgba(229, 9, 20, 0.7);
+  color: #ff8a90;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(5, 5, 9, 0.82);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.modal-card {
+  width: min(760px, 100%);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.75rem;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: #14141d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.modal-poster-col {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1b1b26;
+}
+
+.modal-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.modal-genre-badge {
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(229, 9, 20, 0.18);
+  border: 1px solid rgba(229, 9, 20, 0.45);
+  color: #ff7c82;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.modal-close-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f7;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.modal-close-icon:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.modal-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.85rem;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #a1a1b5;
+  margin-bottom: 1.1rem;
+}
+
+.modal-rating {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.modal-description {
+  margin: 0 0 1.5rem;
+  color: #d2d2df;
+  line-height: 1.65;
+  font-size: 0.98rem;
+}
+
+.modal-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.modal-watchlist-btn,
+.modal-close-btn {
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-watchlist-btn {
+  border: 1px solid #e50914;
+  background: #e50914;
+  color: #ffffff;
+}
+
+.modal-watchlist-btn:hover {
+  background: #c80812;
+}
+
+.modal-watchlist-btn.is-added {
+  background: rgba(229, 9, 20, 0.18);
+  color: #ff8a90;
+}
+
+.modal-close-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f7;
+}
+
+.modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 @media (max-width: 860px) {
@@ -286,5 +540,13 @@
 
   .nav-links {
     gap: 0.85rem;
+  }
+
+  .modal-card {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-poster-col {
+    max-height: 260px;
   }
 }

@@ -1,13 +1,12 @@
-# StreamVibe
+# StreamVibe — Week 2
 
-Week 1 project for the SkillMe React Frontend Internship: a Netflix-style streaming home page built with React and Vite.
+Week 2 project for the SkillMe React Frontend Internship: interactive genre filtering, a show details modal, and a shared watchlist powered by React state (`useState`).
 
 ## Features
 
-- **Navbar**: Sticky dark header with StreamVibe branding and section links.
-- **Hero**: Featured show details paired with a native `<video controls>` player using a local sample clip in `public/hero-sample.mp4`.
-- **Reusable ShowRow & ShowCard**: Horizontal scrolling show rows (`Trending Now`, `Comedy`, `Sci-Fi`) powered by props and `.map()` with stable keys.
-- **Hover Stretch Goal**: Cards slightly scale up on hover and reveal a genre badge.
+- **Genre Filtering**: Filter the catalog by `All`, `Drama`, `Comedy`, or `Sci-Fi` using `selectedGenre` state.
+- **Show Details Modal (`ShowModal`)**: Click any `ShowCard` to open a modal with full show details. Closes via the Close button, backdrop click (`event.stopPropagation()`), or the `Escape` key.
+- **Watchlist**: Lifted `watchlist` state (array of show IDs) prevents duplicates, toggles between `Add to Watchlist` and `Remove` on both cards and the modal, updates the `My Watchlist` row at the top, and syncs the count badge in the `Navbar`.
 
 ## Getting Started
 

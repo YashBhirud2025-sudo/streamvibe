@@ -1,4 +1,4 @@
-function Navbar() {
+function Navbar({ watchlistCount }) {
   return (
     <header className="navbar">
       <div className="navbar-inner">
@@ -13,14 +13,14 @@ function Navbar() {
           <a href="#top" className="nav-link active">
             Home
           </a>
-          <a href="#trending" className="nav-link">
-            Trending
+          <a href="#watchlist" className="nav-link nav-watchlist">
+            My Watchlist
+            <span className="watchlist-badge" aria-label={`Watchlist count: ${watchlistCount}`}>
+              {watchlistCount}
+            </span>
           </a>
-          <a href="#comedy" className="nav-link">
-            Comedy
-          </a>
-          <a href="#sci-fi" className="nav-link">
-            Sci-Fi
+          <a href="#catalog" className="nav-link">
+            Browse
           </a>
         </nav>
       </div>

@@ -1,6 +1,14 @@
 import ShowCard from './ShowCard'
 
-function ShowRow({ id, title, shows }) {
+function ShowRow({
+  id,
+  title,
+  shows,
+  emptyMessage,
+  onSelectShow,
+  watchlist,
+  onToggleWatchlist,
+}) {
   return (
     <section className="show-row" id={id}>
       <div className="show-row-header">
@@ -8,11 +16,21 @@ function ShowRow({ id, title, shows }) {
         <span className="show-row-count">{shows.length} titles</span>
       </div>
 
-      <div className="show-row-list">
-        {shows.map((show) => (
-          <ShowCard key={show.id} show={show} />
-        ))}
-      </div>
+      {shows.length === 0 && emptyMessage ? (
+        <div className="empty-row-message">{emptyMessage}</div>
+      ) : (
+        <div className="show-row-list">
+          {shows.map((show) => (
+            <ShowCard
+              key={show.id}
+              show={show}
+              onSelectShow={onSelectShow}
+              isWatchlisted={watchlist.includes(show.id)}
+              onToggleWatchlist={onToggleWatchlist}
+            />
+          ))}
+        </div>
+      )}
     </section>
   )
 }
