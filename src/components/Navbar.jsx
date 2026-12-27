@@ -1,27 +1,32 @@
+import { Link } from 'react-router-dom'
+
 function Navbar({ watchlistCount }) {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <a href="#top" className="brand">
+        <Link to="/" className="brand">
           <span className="brand-mark">S</span>
           <span className="brand-text">
             Stream<span>Vibe</span>
           </span>
-        </a>
+        </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">
-          <a href="#top" className="nav-link active">
+          <Link to="/" className="nav-link active">
             Home
-          </a>
-          <a href="#watchlist" className="nav-link nav-watchlist">
+          </Link>
+          <Link to="/#watchlist" className="nav-link nav-watchlist">
             My Watchlist
-            <span className="watchlist-badge" aria-label={`Watchlist count: ${watchlistCount}`}>
+            <span
+              className="watchlist-badge"
+              aria-label={`Watchlist count: ${watchlistCount}`}
+            >
               {watchlistCount}
             </span>
-          </a>
-          <a href="#catalog" className="nav-link">
+          </Link>
+          <Link to="/#catalog" className="nav-link">
             Browse
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

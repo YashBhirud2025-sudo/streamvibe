@@ -5,7 +5,6 @@ function ShowRow({
   title,
   shows,
   emptyMessage,
-  onSelectShow,
   watchlist,
   onToggleWatchlist,
 }) {
@@ -24,8 +23,7 @@ function ShowRow({
             <ShowCard
               key={show.id}
               show={show}
-              onSelectShow={onSelectShow}
-              isWatchlisted={watchlist.includes(show.id)}
+              isWatchlisted={watchlist.some((item) => item.id === show.id)}
               onToggleWatchlist={onToggleWatchlist}
             />
           ))}

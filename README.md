@@ -1,12 +1,16 @@
-# StreamVibe — Week 2
+# StreamVibe
 
-Week 2 project for the SkillMe React Frontend Internship: interactive genre filtering, a show details modal, and a shared watchlist powered by React state (`useState`).
+Streaming show discovery hub built with React, Vite, React Router, and the TVMaze API for the SkillMe React Frontend Internship.
 
 ## Features
 
-- **Genre Filtering**: Filter the catalog by `All`, `Drama`, `Comedy`, or `Sci-Fi` using `selectedGenre` state.
-- **Show Details Modal (`ShowModal`)**: Click any `ShowCard` to open a modal with full show details. Closes via the Close button, backdrop click (`event.stopPropagation()`), or the `Escape` key.
-- **Watchlist**: Lifted `watchlist` state (array of show IDs) prevents duplicates, toggles between `Add to Watchlist` and `Remove` on both cards and the modal, updates the `My Watchlist` row at the top, and syncs the count badge in the `Navbar`.
+- **Week 1**: Dark-theme streaming home page with `Navbar`, `Hero` (native `<video controls>`), and reusable horizontal `ShowRow` / `ShowCard` components.
+- **Week 2**: Interactive genre filtering, shared watchlist state (`Add to Watchlist` / `Remove`), `My Watchlist` row, and live Navbar count badge.
+- **Week 3**:
+  - Live show data fetched from the [TVMaze API](https://api.tvmaze.com/shows) with loading and error handling.
+  - Search bar querying `https://api.tvmaze.com/search/shows?q=<term>` with empty-state and error handling.
+  - Multi-page client-side routing (`/` and `/show/:id`) with `react-router-dom`.
+  - Dedicated `ShowPage` displaying full show details, watchlist toggle, and cast list (`/shows/:id/cast`).
 
 ## Getting Started
 
@@ -20,7 +24,6 @@ npm run dev
 ```bash
 npm run build
 ```
-
 
 ## Internship
 
