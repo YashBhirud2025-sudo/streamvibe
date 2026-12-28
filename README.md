@@ -2,6 +2,8 @@
 
 Streaming show discovery hub built with React, Vite, React Router, and the TVMaze API for the SkillMe React Frontend Internship.
 
+**Live Demo:** https://yash-streamvibe.netlify.app
+
 ## Features
 
 - **Week 1**: Dark-theme streaming home page with `Navbar`, `Hero` (native `<video controls>`), and reusable horizontal `ShowRow` / `ShowCard` components.
