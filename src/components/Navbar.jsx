@@ -1,6 +1,9 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
+import { useWatchlist } from '../context/useWatchlist'
 
-function Navbar({ watchlistCount }) {
+function Navbar() {
+  const { watchlist } = useWatchlist()
+
   return (
     <header className="navbar">
       <div className="navbar-inner">
@@ -12,18 +15,29 @@ function Navbar({ watchlistCount }) {
         </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">
-          <Link to="/" className="nav-link active">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              `nav-link ${isActive ? 'active' : ''}`
+            }
+          >
             Home
-          </Link>
-          <Link to="/#watchlist" className="nav-link nav-watchlist">
+          </NavLink>
+          <NavLink
+            to="/watchlist"
+            className={({ isActive }) =>
+              `nav-link nav-watchlist ${isActive ? 'active' : ''}`
+            }
+          >
             My Watchlist
             <span
               className="watchlist-badge"
-              aria-label={`Watchlist count: ${watchlistCount}`}
+              aria-label={`Watchlist count: ${watchlist.length}`}
             >
-              {watchlistCount}
+              {watchlist.length}
             </span>
-          </Link>
+          </NavLink>
           <Link to="/#catalog" className="nav-link">
             Browse
           </Link>

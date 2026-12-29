@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import StarRating from '../components/StarRating'
+import { useWatchlist } from '../context/useWatchlist'
 import { createFallbackPoster, normalizeShow } from '../utils/tvmaze'
 
-function ShowPage({ watchlist, onToggleWatchlist }) {
+function ShowPage() {
   const { id } = useParams()
+  const { isInWatchlist, toggleWatchlist, getShowRating, setShowRating } =
+    useWatchlist()
   const [show, setShow] = useState(null)
   const [cast, setCast] = useState([])
   const [loading, setLoading] = useState(true)
@@ -78,7 +82,8 @@ function ShowPage({ watchlist, onToggleWatchlist }) {
     )
   }
 
-  const isWatchlisted = watchlist.some((item) => item.id === show.id)
+  const watchlisted = isInWatchlist(show.id)
+  const userRating = getShowRating(show.id)
 
   return (
     <main className="main-content">
@@ -120,13 +125,22 @@ function ShowPage({ watchlist, onToggleWatchlist }) {
 
           <p className="show-detail-summary">{show.summary}</p>
 
+          <div className="show-detail-rating">
+            <span className="rating-label">Your Rating:</span>
+            <StarRating
+              rating={userRating}
+              onRate={(stars) => setShowRating(show.id, stars)}
+              showName={show.name}
+            />
+          </div>
+
           <div className="show-detail-actions">
             <button
               type="button"
-              className={`modal-watchlist-btn ${isWatchlisted ? 'is-added' : ''}`}
-              onClick={() => onToggleWatchlist(show)}
+              className={`modal-watchlist-btn ${watchlisted ? 'is-added' : ''}`}
+              onClick={() => toggleWatchlist(show)}
             >
-              {isWatchlisted ? 'Remove from Watchlist' : 'Add to Watchlist'}
+              {watchlisted ? 'Remove from Watchlist' : 'Add to Watchlist'}
             </button>
           </div>
         </div>

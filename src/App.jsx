@@ -4,6 +4,8 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ShowRow from './components/ShowRow'
 import ShowPage from './pages/ShowPage'
+import WatchlistPage from './pages/WatchlistPage'
+import { useWatchlist } from './context/useWatchlist'
 import { normalizeShow } from './utils/tvmaze'
 import './App.css'
 
@@ -17,12 +19,12 @@ function matchesGenre(show, selectedGenre) {
 }
 
 function App() {
+  const { watchlist } = useWatchlist()
   const [shows, setShows] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   const [selectedGenre, setSelectedGenre] = useState('All')
-  const [watchlist, setWatchlist] = useState([])
 
   const [searchInput, setSearchInput] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
@@ -110,14 +112,6 @@ function App() {
     return () => controller.abort()
   }, [searchQuery])
 
-  const handleToggleWatchlist = (show) => {
-    setWatchlist((prev) =>
-      prev.some((item) => item.id === show.id)
-        ? prev.filter((item) => item.id !== show.id)
-        : [...prev, show],
-    )
-  }
-
   const handleSearchSubmit = (event) => {
     event.preventDefault()
     const trimmed = searchInput.trim()
@@ -187,8 +181,6 @@ function App() {
                 title={`Search Results for "${searchQuery}"`}
                 shows={searchResults}
                 emptyMessage={`No shows found matching "${searchQuery}". Try another title.`}
-                watchlist={watchlist}
-                onToggleWatchlist={handleToggleWatchlist}
               />
             )}
           </div>
@@ -201,8 +193,6 @@ function App() {
           title="My Watchlist"
           shows={watchlist}
           emptyMessage="Your watchlist is empty. Click 'Add to Watchlist' on any show to save it here."
-          watchlist={watchlist}
-          onToggleWatchlist={handleToggleWatchlist}
         />
 
         <section className="genre-filter-section" id="catalog">
@@ -240,30 +230,10 @@ function App() {
                 id="top-rated"
                 title="Top Rated on TVMaze"
                 shows={topRatedShows}
-                watchlist={watchlist}
-                onToggleWatchlist={handleToggleWatchlist}
               />
-              <ShowRow
-                id="drama"
-                title="Drama"
-                shows={dramaShows}
-                watchlist={watchlist}
-                onToggleWatchlist={handleToggleWatchlist}
-              />
-              <ShowRow
-                id="comedy"
-                title="Comedy"
-                shows={comedyShows}
-                watchlist={watchlist}
-                onToggleWatchlist={handleToggleWatchlist}
-              />
-              <ShowRow
-                id="sci-fi"
-                title="Sci-Fi"
-                shows={sciFiShows}
-                watchlist={watchlist}
-                onToggleWatchlist={handleToggleWatchlist}
-              />
+              <ShowRow id="drama" title="Drama" shows={dramaShows} />
+              <ShowRow id="comedy" title="Comedy" shows={comedyShows} />
+              <ShowRow id="sci-fi" title="Sci-Fi" shows={sciFiShows} />
             </div>
           ) : (
             <ShowRow
@@ -271,8 +241,6 @@ function App() {
               title={`${selectedGenre} Shows`}
               shows={filteredShows}
               emptyMessage={`No ${selectedGenre} shows found in this batch.`}
-              watchlist={watchlist}
-              onToggleWatchlist={handleToggleWatchlist}
             />
           )}
         </section>
@@ -282,19 +250,12 @@ function App() {
 
   return (
     <div className="app">
-      <Navbar watchlistCount={watchlist.length} />
+      <Navbar />
 
       <Routes>
         <Route path="/" element={homeElement} />
-        <Route
-          path="/show/:id"
-          element={
-            <ShowPage
-              watchlist={watchlist}
-              onToggleWatchlist={handleToggleWatchlist}
-            />
-          }
-        />
+        <Route path="/show/:id" element={<ShowPage />} />
+        <Route path="/watchlist" element={<WatchlistPage />} />
       </Routes>
     </div>
   )

@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom'
+import { useWatchlist } from '../context/useWatchlist'
+import StarRating from './StarRating'
 
-function ShowCard({ show, isWatchlisted, onToggleWatchlist }) {
+function ShowCard({ show }) {
+  const { isInWatchlist, toggleWatchlist, getShowRating, setShowRating } =
+    useWatchlist()
+  const watchlisted = isInWatchlist(show.id)
+  const userRating = getShowRating(show.id)
+
   return (
     <article className="show-card">
       <Link to={`/show/${show.id}`} className="show-card-link">
@@ -24,12 +31,18 @@ function ShowCard({ show, isWatchlisted, onToggleWatchlist }) {
       </Link>
 
       <div className="show-card-footer">
+        <StarRating
+          rating={userRating}
+          onRate={(stars) => setShowRating(show.id, stars)}
+          showName={show.name}
+        />
+
         <button
           type="button"
-          className={`card-watchlist-btn ${isWatchlisted ? 'is-added' : ''}`}
-          onClick={() => onToggleWatchlist(show)}
+          className={`card-watchlist-btn ${watchlisted ? 'is-added' : ''}`}
+          onClick={() => toggleWatchlist(show)}
         >
-          {isWatchlisted ? 'Remove' : 'Add to Watchlist'}
+          {watchlisted ? 'Remove' : 'Add to Watchlist'}
         </button>
       </div>
     </article>
